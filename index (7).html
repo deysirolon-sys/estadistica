@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#168a43">
+  <meta name="description" content="Lectura de contexto y análisis estadístico de la comunidad educativa de la Institución Educativa Julio Pérez Ferrero.">
+  <title>Estadística JPF | Territorio Julista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Inicio Estadística JPF">
+      <img src="assets/escudo-jpf.webp" alt="Escudo de la Institución Educativa Julio Pérez Ferrero" class="brand__crest">
+      <span class="brand__text"><strong>ESTADÍSTICA JPF</strong><small>Territorio Julista · Cúcuta</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="Navegación principal">
+      <a href="#resumen">Resumen</a>
+      <a href="#dimensiones">Dimensiones</a>
+      <a href="#datos">Explorar datos</a>
+      <a href="#metodologia">Metodología</a>
+    </nav>
+    <span class="year-pill">LECTURA DE CONTEXTO · 2026</span>
+  </header>
+
+  <main id="contenido">
+    <section class="hero hero--poster" id="inicio" aria-labelledby="heroTitle">
+      <h1 id="heroTitle" class="visually-hidden">Estadística JPF: hagamos de nuestro territorio el mejor lugar para todos</h1>
+      <div class="hero-poster-frame">
+        <img src="assets/portada-estadistica-jpf.webp"
+             alt="Ilustración institucional de Estadística JPF: estudiantes con uniforme de cuadros verdes y blancos, docente, escudo institucional, gráficas y cinco dimensiones de análisis."
+             class="hero-poster-image" fetchpriority="high">
+      </div>
+      <div class="hero-poster-footer">
+        <div class="hero-poster-copy">
+          <span class="eyebrow"><span class="eyebrow__dot"></span> IDENTIDAD · DIVERSIDAD · INCLUSIÓN</span>
+          <h2>Una comunidad, múltiples realidades, <em>un futuro compartido.</em></h2>
+          <p>Explora la lectura de contexto de la Institución Educativa Julio Pérez Ferrero y convierte la información en oportunidades para transformar nuestra escuela.</p>
+        </div>
+        <div class="hero-poster-actions">
+          <a class="btn btn--primary" href="#resumen">Explorar el tablero <span aria-hidden="true">↘</span></a>
+          <a class="btn btn--outline" href="#dimensiones">Ver las dimensiones</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--summary" id="resumen">
+      <div class="section-heading">
+        <div><span class="section-kicker">PUNTO DE PARTIDA</span><h2>La comunidad en perspectiva</h2><p>Carga una base anonimizada para activar los indicadores y explorar la información por sede y variable.</p></div>
+        <span class="live-chip"><i></i> Tablero interactivo</span>
+      </div>
+      <div class="kpi-grid" id="kpiGrid">
+        <article class="kpi-card kpi-card--green"><span class="kpi-icon">♧</span><span class="kpi-label">Registros cargados</span><strong class="kpi-value" id="kpiRecords">—</strong><small id="kpiRecordsNote">Esperando archivo de datos</small></article>
+        <article class="kpi-card kpi-card--blue"><span class="kpi-icon">⌂</span><span class="kpi-label">Sedes identificadas</span><strong class="kpi-value" id="kpiSites">—</strong><small id="kpiSitesNote">Se detectan desde la columna Sede</small></article>
+        <article class="kpi-card kpi-card--pink"><span class="kpi-icon">▦</span><span class="kpi-label">Grados o niveles</span><strong class="kpi-value" id="kpiGrades">—</strong><small>Según la estructura del archivo</small></article>
+        <article class="kpi-card kpi-card--purple"><span class="kpi-icon">◉</span><span class="kpi-label">Variables disponibles</span><strong class="kpi-value" id="kpiVariables">—</strong><small>Columnas reconocidas</small></article>
+      </div>
+      <div class="notice notice--info" id="dataNotice" role="status"><span class="notice__icon">ⓘ</span><div><strong>Este es el espacio de visualización.</strong><p>Aún no hay una base de datos cargada. Selecciona un archivo <b>.xlsx</b> o <b>.csv</b> anonimizado para activar los indicadores y gráficos.</p></div></div>
+    </section>
+
+    <section class="section" id="dimensiones">
+      <div class="section-heading section-heading--center"><span class="section-kicker">LECTURA INTEGRAL DEL CONTEXTO</span><h2>Cinco dimensiones para comprendernos</h2><p>Una organización del análisis que conecta las trayectorias educativas con las realidades del territorio.</p></div>
+      <div class="dimension-grid">
+        <article class="dimension-card dimension-card--blue"><div class="dimension-card__top"><span>01</span><span class="dimension-icon" aria-hidden="true">👥</span></div><h3>Caracterización poblacional</h3><p>¿Quiénes conforman nuestra comunidad educativa? Reconocimiento de grupos poblacionales y enfoques diferenciales.</p><span class="dimension-tag">Población · Diversidad</span></article>
+        <article class="dimension-card dimension-card--green"><div class="dimension-card__top"><span>02</span><span class="dimension-icon" aria-hidden="true">🌿</span></div><h3>Interculturalidad y territorio</h3><p>Saberes, identidades, prácticas culturales y vínculos que construyen nuestra relación con el territorio.</p><span class="dimension-tag">Cultura · Identidad</span></article>
+        <article class="dimension-card dimension-card--purple"><div class="dimension-card__top"><span>03</span><span class="dimension-icon" aria-hidden="true">♿</span></div><h3>Inclusión y participación</h3><p>Identificación de barreras para el aprendizaje y la participación, y reconocimiento de apoyos y ajustes.</p><span class="dimension-tag">DUA · PIAR · Accesibilidad</span></article>
+        <article class="dimension-card dimension-card--yellow"><div class="dimension-card__top"><span>04</span><span class="dimension-icon" aria-hidden="true">🏡</span></div><h3>Dinámicas socioeconómicas</h3><p>Condiciones del entorno, dinámicas familiares, redes de apoyo y construcción de entornos protectores.</p><span class="dimension-tag">Familias · Bienestar</span></article>
+        <article class="dimension-card dimension-card--pink"><div class="dimension-card__top"><span>05</span><span class="dimension-icon" aria-hidden="true">🤝</span></div><h3>Gobernanza y participación</h3><p>Participación de estudiantes y familias, gobierno escolar, convivencia y toma de decisiones.</p><span class="dimension-tag">Comunidad · Liderazgo</span></article>
+      </div>
+    </section>
+
+    <section class="section data-section" id="datos">
+      <div class="section-heading">
+        <div><span class="section-kicker">DATOS QUE ORIENTAN DECISIONES</span><h2>Explora la información institucional</h2><p>Carga la base anonimizada y selecciona las variables que deseas analizar.</p></div>
+        <label class="btn btn--primary upload-button" for="fileInput">↑ Cargar Excel o CSV</label>
+        <input id="fileInput" class="visually-hidden" type="file" accept=".xlsx,.xls,.csv">
+      </div>
+      <div class="upload-panel" id="uploadPanel">
+        <div class="upload-panel__symbol">⇧</div><div><strong>Agrega el archivo de datos</strong><p>Formatos admitidos: .xlsx, .xls y .csv. El análisis se ejecuta en este navegador; el archivo no se envía a un servidor.</p></div>
+        <label class="btn btn--outline" for="fileInput">Seleccionar archivo</label>
+      </div>
+      <div class="notice notice--warning privacy-notice"><span class="notice__icon">!</span><div><strong>Protección de datos personales</strong><p>Utiliza bases anonimizadas o agregadas. No cargues nombres, documentos, teléfonos, direcciones, correos ni información sensible que permita identificar a estudiantes o familias.</p></div></div>
+      <div class="mapping-panel" id="mappingPanel" hidden>
+        <div class="mapping-panel__heading"><div><span class="section-kicker">CONFIGURACIÓN DE VARIABLES</span><h3>Indica qué representa cada columna</h3></div><span class="file-name" id="fileName">Archivo cargado</span></div>
+        <div class="mapping-grid">
+          <label>Sede<select id="mapSite"><option value="">No asignada</option></select></label>
+          <label>Grado o nivel<select id="mapGrade"><option value="">No asignada</option></select></label>
+          <label>Sexo o género<select id="mapGender"><option value="">No asignada</option></select></label>
+          <label>Grupo poblacional<select id="mapGroup"><option value="">No asignada</option></select></label>
+        </div>
+        <div class="filter-row"><label for="siteFilter">Filtrar por sede</label><select id="siteFilter"><option value="">Todas las sedes</option></select><span id="filteredCount" class="filter-count"></span></div>
+      </div>
+      <div class="chart-grid" id="chartGrid">
+        <article class="chart-card"><div class="chart-card__heading"><div><span class="chart-label">DISTRIBUCIÓN</span><h3>Registros por sede</h3></div><span class="chart-emoji chart-emoji--blue">▥</span></div><div class="chart-canvas"><canvas id="siteChart" aria-label="Gráfico de registros por sede"></canvas><div class="chart-empty" id="siteEmpty">Carga tu Excel para visualizar los datos por sede.</div></div></article>
+        <article class="chart-card"><div class="chart-card__heading"><div><span class="chart-label">CARACTERIZACIÓN</span><h3>Distribución por grupo</h3></div><span class="chart-emoji chart-emoji--pink">◉</span></div><div class="chart-canvas"><canvas id="groupChart" aria-label="Gráfico de distribución por grupo poblacional"></canvas><div class="chart-empty" id="groupEmpty">Asigna una columna de grupo poblacional para activar este gráfico.</div></div></article>
+      </div>
+      <article class="table-card" id="tableCard"><div class="table-card__heading"><div><span class="chart-label">VISTA GENERAL</span><h3>Resumen de registros</h3></div><span class="table-hint">Se muestran hasta 8 filas agregadas visualmente</span></div><div class="table-wrap"><table><thead><tr><th>Variable</th><th>Estado</th></tr></thead><tbody id="dataPreview"><tr><td colspan="2" class="table-placeholder">La tabla aparecerá después de cargar y configurar el archivo.</td></tr></tbody></table></div></article>
+    </section>
+
+    <section class="method-section" id="metodologia">
+      <div class="method-section__copy"><span class="section-kicker">DEL DATO A LA ACCIÓN</span><h2>Leer el contexto también es escuchar a la comunidad.</h2><p>Los datos estadísticos cobran sentido cuando se contrastan con las voces de estudiantes, familias, docentes y actores del territorio. La lectura de contexto combina evidencias cuantitativas y cualitativas para orientar decisiones pertinentes.</p></div>
+      <div class="method-steps"><div><span>01</span><strong>Caracterizar</strong><small>Reconocer quiénes somos.</small></div><div><span>02</span><strong>Comprender</strong><small>Identificar barreras y oportunidades.</small></div><div><span>03</span><strong>Transformar</strong><small>Definir acciones con la comunidad.</small></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer__brand"><img src="assets/escudo-jpf.webp" alt=""><span><strong>Institución Educativa Julio Pérez Ferrero</strong><small>Cúcuta, Norte de Santander · Colombia</small></span></div><p>Territorio Julista · Identidad, diversidad, inclusión y transformación.</p><a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>
